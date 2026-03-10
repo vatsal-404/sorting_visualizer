@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sorting Algorithm Visualizer</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>Sorting Algorithm Visualizer</h1>
+
+    <div class="controls">
+      <button onclick="generateArray()">Generate Random</button>
+
+      <input
+        type="text"
+        id="userArray"
+        placeholder="Enter numbers like: 5,3,8,1,9"
+      />
+
+      <button onclick="loadUserArray()">Load Array</button>
+
+      <select id="algo">
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="merge">Merge Sort</option>
+        <option value="quick">Quick Sort</option>
+        <option value="heap">Heap Sort</option>
+      </select>
+
+      <select id="speed">
+        <option value="2">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="0.75">1.5x</option>
+        <option value="0.5">2x</option>
+      </select>
+
+      <label> Size: <span id="sizeValue">50</span> elements </label>
+
+      <input type="range" id="size" min="10" max="120" value="50" />
+
+      <button onclick="startSort()">Start Sorting</button>
+    </div>
+
+    <div class="algo-info">
+      <h3 id="algoTitle">Bubble Sort</h3>
+
+      <p id="algoDesc">
+        Repeatedly compares adjacent elements and swaps them if they are in the
+        wrong order.
+      </p>
+
+      <div class="complexity">
+        <span> Time: <strong id="timeComplexity">O(n²)</strong> </span>
+
+        <span> Space: <strong id="spaceComplexity">O(1)</strong> </span>
+      </div>
+    </div>
+
+    <div id="array-container"></div>
+
+    <div class="stats">
+      <div>
+        Comparisons:
+        <span id="comp">0</span>
+      </div>
+
+      <div>
+        Swaps:
+        <span id="swap">0</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
